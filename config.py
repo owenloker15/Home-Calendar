@@ -20,8 +20,8 @@ CREDENTIALS_FILE = BASE / "credentials.json"  # OAuth fallback
 # (or with the Google account you OAuth as).
 #   color: blue, green, orange, yellow, black   (red is reserved for "today")
 CALENDARS = [
-    {"id": "owenloker15@gmail.com", "name": "Me", "color": "blue"},
-    # {"id": "wife@example.com", "name": "Wife", "color": "green"},
+    {"id": "owenloker15@gmail.com", "name": "Owen", "color": "orange"},
+    {"id": "carolinet826@gmail.com", "name": "Caroline", "color": "green"},
 ]
 
 
