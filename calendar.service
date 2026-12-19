@@ -1,0 +1,15 @@
+[Unit]
+Description=Inky Impression household calendar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=oloker
+WorkingDirectory=/home/oloker/Home-Calendar
+ExecStart=/home/oloker/Home-Calendar/venv/bin/python main.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
