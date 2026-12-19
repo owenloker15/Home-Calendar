@@ -4,13 +4,13 @@ A Skylight-style family calendar for the Pimoroni Inky Impression 5.7" (600×448
 It pulls events from several Google calendars (one colour per person), shows them in one of
 five views, and lets you switch views with the four buttons on the display.
 
-| View  | What it shows |
-|-------|---------------|
+| View  | What it shows                                                     |
+| ----- | ----------------------------------------------------------------- |
 | home  | Big date, mini month with event dots, and today's/upcoming agenda |
-| list  | Full-screen two-column agenda |
-| day   | Hourly timeline, one column per person, red "now" line |
-| week  | Next 7 days (or the calendar week) in seven columns |
-| month | Month grid with event lines and "+N more" |
+| list  | Full-screen two-column agenda                                     |
+| day   | Hourly timeline, one column per person, red "now" line            |
+| week  | Next 7 days (or the calendar week) in seven columns               |
+| month | Month grid with event lines and "+N more"                         |
 
 ## Project layout
 
@@ -70,20 +70,20 @@ homepage/privacy/terms pages. The service account avoids all that.
 
 ## Configuration (`config.py`)
 
-| Setting | Meaning |
-|---------|---------|
-| `DISPLAY_TYPE` | `"inky"` for the real panel, `"mock"` to test on a normal computer |
-| `CALENDARS` | List of `{"id": email, "name": label, "color": colour}`. Colours: blue, green, orange, yellow, black. Red is reserved for "today" |
-| `DEFAULT_VIEW` | View shown at startup: `home`, `list`, `day`, `week`, `month` |
-| `BUTTONS` | Map of Inky button (`A`–`D`) to view. `{}` disables buttons |
-| `POLL_MINUTES` | How often to ask Google for changes (default 5) |
-| `MIN_REFRESH_SECONDS` | Minimum gap between panel redraws, button presses excepted (default 180) |
-| `LIST_DAYS` | How many days ahead the home/list agenda looks (default 14) |
-| `USE_24H` | 24-hour times |
-| `WEEK_MODE` | `"rolling"` = today + next 6 days, `"calendar"` = the calendar week |
-| `WEEK_STARTS_ON` | `"sunday"` or `"monday"` (calendar week and month grid) |
-| `HIDE_DECLINED` | Hide events you've declined |
-| `DAY_START_HOUR` / `DAY_END_HOUR` | Hours shown in the day view; it expands if an event falls outside |
+| Setting                           | Meaning                                                                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `DISPLAY_TYPE`                    | `"inky"` for the real panel, `"mock"` to test on a normal computer                                                                |
+| `CALENDARS`                       | List of `{"id": email, "name": label, "color": colour}`. Colours: blue, green, orange, yellow, black. Red is reserved for "today" |
+| `DEFAULT_VIEW`                    | View shown at startup: `home`, `list`, `day`, `week`, `month`                                                                     |
+| `BUTTONS`                         | Map of Inky button (`A`–`D`) to view. `{}` disables buttons                                                                       |
+| `POLL_MINUTES`                    | How often to ask Google for changes (default 5)                                                                                   |
+| `MIN_REFRESH_SECONDS`             | Minimum gap between panel redraws, button presses excepted (default 180)                                                          |
+| `LIST_DAYS`                       | How many days ahead the home/list agenda looks (default 14)                                                                       |
+| `USE_24H`                         | 24-hour times                                                                                                                     |
+| `WEEK_MODE`                       | `"rolling"` = today + next 6 days, `"calendar"` = the calendar week                                                               |
+| `WEEK_STARTS_ON`                  | `"sunday"` or `"monday"` (calendar week and month grid)                                                                           |
+| `HIDE_DECLINED`                   | Hide events you've declined                                                                                                       |
+| `DAY_START_HOUR` / `DAY_END_HOUR` | Hours shown in the day view; it expands if an event falls outside                                                                 |
 
 ## Testing on a normal computer
 
@@ -105,11 +105,12 @@ data.
 ## Running on the Raspberry Pi
 
 1. Enable SPI and I2C: `sudo raspi-config` → Interface Options.
+   Then install the GPIO backend the buttons need: `sudo apt install python3-lgpio`.
 2. Copy the project to the Pi (e.g. `~/inky-calendar`), including `service-account.json`.
 3. Install:
    ```
    cd ~/inky-calendar
-   python3 -m venv venv --system-site-packages
+   python3 -m venv venv --system-site-packages     # must be able to see python3-lgpio
    venv/bin/pip install -r requirements.txt
    ```
    Requirements: `pillow`, `font-fredoka-one`, `font-hanken-grotesk`, `google-api-python-client`,
@@ -153,11 +154,12 @@ choose it in `main()`. `upload_image` receives an RGB image exactly the size of
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---------|-----|
-| `No EEPROM detected` | No Inky is connected (or SPI/I2C is off). On a normal computer use `DISPLAY_TYPE = "mock"` |
-| A calendar never shows up | It isn't shared with the service account, or `id` isn't the exact email address. The log says `Could not read <id>` |
-| Nothing updates after a few days (OAuth only) | Token expired. Use a service account |
-| Buttons do nothing | `gpiozero` not installed, or `DISPLAY_TYPE` isn't `"inky"` |
-| Plain-looking fonts | Install `font-fredoka-one` and `font-hanken-grotesk` (it falls back to DejaVu) |
-| Display is stale | Check `journalctl`; a failed fetch keeps old data and retries after a minute |
+| Problem                                                                                           | Fix                                                                                                                          |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `No EEPROM detected`                                                                              | No Inky is connected (or SPI/I2C is off). On a normal computer use `DISPLAY_TYPE = "mock"`                                   |
+| A calendar never shows up                                                                         | It isn't shared with the service account, or `id` isn't the exact email address. The log says `Could not read <id>`          |
+| Nothing updates after a few days (OAuth only)                                                     | Token expired. Use a service account                                                                                         |
+| `PinFactoryFallback ... No module named 'lgpio'`, then `OSError: [Errno 22]` on `/sys/class/gpio` | gpiozero has no working GPIO backend. `sudo apt install python3-lgpio`, then recreate the venv with `--system-site-packages` |
+| Buttons do nothing                                                                                | `gpiozero` not installed, or `DISPLAY_TYPE` isn't `"inky"`                                                                   |
+| Plain-looking fonts                                                                               | Install `font-fredoka-one` and `font-hanken-grotesk` (it falls back to DejaVu)                                               |
+| Display is stale                                                                                  | Check `journalctl`; a failed fetch keeps old data and retries after a minute                                                 |

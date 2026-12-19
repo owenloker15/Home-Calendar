@@ -49,10 +49,18 @@ def setup_buttons(state):
         log.warning("gpiozero not installed - buttons disabled (pip install gpiozero)")
         return []
     buttons = []
-    for label, view in config.BUTTONS.items():
-        b = Button(BUTTON_PINS[label], pull_up=True, bounce_time=0.1)
-        b.when_pressed = lambda v=view: state.request(v)
-        buttons.append(b)  # keep references alive
+    try:
+        for label, view in config.BUTTONS.items():
+            b = Button(BUTTON_PINS[label], pull_up=True, bounce_time=0.1)
+            b.when_pressed = lambda v=view: state.request(v)
+            buttons.append(b)  # keep references alive
+    except Exception:
+        log.exception(
+            "GPIO unavailable - buttons disabled (is python3-lgpio installed?)"
+        )
+        for b in buttons:
+            b.close()
+        return []
     return buttons
 
 
