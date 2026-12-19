@@ -1,0 +1,9 @@
+pillow
+font-fredoka-one
+font-hanken-grotesk
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+# Pi only:
+inky[rpi]
+gpiozero
