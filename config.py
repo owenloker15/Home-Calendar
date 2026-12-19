@@ -3,7 +3,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 
-DISPLAY_TYPE = "mock"
+DISPLAY_TYPE = "inky"
 
 # Day view: shown hours (expands automatically if an event falls outside)
 DAY_START_HOUR = 8
