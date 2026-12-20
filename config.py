@@ -39,9 +39,9 @@ DEFAULT_VIEW = View.HOME
 BUTTONS = {"A": View.HOME, "B": View.DAY, "C": View.WEEK, "D": View.MONTH}
 
 # --- Behavior ---------------------------------------------------------------
-POLL_MINUTES = 5  # how often to ask Google for changes
+POLL_MINUTES = 15  # how often to ask Google for changes
 MIN_REFRESH_SECONDS = (
-    180  # never redraw the panel more often than this (button presses excepted)
+    900  # never redraw the panel more often than this (button presses excepted)
 )
 LIST_DAYS = 14  # how far ahead the home/list agenda looks
 USE_24H = False
